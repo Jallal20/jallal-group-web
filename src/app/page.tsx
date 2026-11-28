@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/hero";
+
+export const dynamic = "force-dynamic";
 import { AboutPreview } from "@/components/home/about-preview";
 import { VisionSection } from "@/components/home/vision";
 import { PartnershipsPreview } from "@/components/home/partnerships-preview";

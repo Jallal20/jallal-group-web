@@ -7,6 +7,8 @@ import { SectionHeading } from "@/components/ui/typography";
 import { ScrollReveal } from "@/components/layout/scroll-reveal";
 import { listProjects } from "@/lib/projects";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Projects & Upcoming Events",
   description:
