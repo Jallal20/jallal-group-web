@@ -6,6 +6,8 @@ import { ShieldCheck } from "lucide-react";
 import { LoginForm } from "@/components/admin/login-form";
 import { getCurrentAdmin } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Admin sign-in",
   robots: { index: false, follow: false },

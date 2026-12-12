@@ -23,7 +23,12 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const { items } = await listHomepageProjects(6);
+  let items: Awaited<ReturnType<typeof listHomepageProjects>>["items"] = [];
+  try {
+    ({ items } = await listHomepageProjects(6));
+  } catch {
+    items = [];
+  }
 
   return (
     <>
