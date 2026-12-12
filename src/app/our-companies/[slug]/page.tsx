@@ -2,6 +2,11 @@ import { redirect } from "next/navigation";
 
 type Params = { slug: string };
 
-export default function CompanyRedirect({ params }: { params: Params }) {
-  redirect(`/companies/${params.slug}`);
+export default async function CompanyRedirect({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { slug } = await params;
+  redirect(`/companies/${slug}`);
 }
