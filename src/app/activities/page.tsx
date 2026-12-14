@@ -39,7 +39,7 @@ export default async function ActivitiesPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="page-container flex flex-col gap-6 py-10 lg:py-14">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="flex flex-col gap-2">
           <span className="label-caps text-accent">Activities &amp; Programs</span>

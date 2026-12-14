@@ -4,16 +4,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, ShieldCheck, X } from "lucide-react";
+import { ChevronDown, Menu, ShieldCheck, X } from "lucide-react";
 import { primaryNav } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 const COMPANIES = [
-  { slug: "jallal-tech", name: "Jallal Tech", description: "Enterprise IT, software engineering and data infrastructure", icon: "layers", href: "/companies/jallal-tech" },
-  { slug: "elevate-360", name: "Elevate 360", description: "Business growth, operational scaling and digital presence", icon: "trending-up", href: "/companies/elevate-360" },
-  { slug: "jallal-institute-of-technology", name: "Jallal Institute of Technology", description: "Technical education, digital skills and talent development", icon: "graduation-cap", href: "/companies/jallal-institute-of-technology" },
-  { slug: "jallal-properties-group", name: "Jallal Properties Group", description: "Real estate, land diligence and commercial property", icon: "building", href: "/companies/jallal-properties-group" },
+  { slug: "jallal-tech", name: "Jallal Tech", description: "Enterprise IT, software engineering and data infrastructure", href: "/companies/jallal-tech" },
+  { slug: "elevate-360", name: "Elevate 360", description: "Business growth, operational scaling and digital presence", href: "/companies/elevate-360" },
+  { slug: "jallal-institute-of-technology", name: "Jallal Institute of Technology", description: "Technical education, digital skills and talent development", href: "/companies/jallal-institute-of-technology" },
+  { slug: "jallal-properties-group", name: "Jallal Properties Group", description: "Real estate, land diligence and commercial property", href: "/companies/jallal-properties-group" },
 ];
 
 interface NavItemProps {
@@ -328,16 +328,16 @@ function CompaniesDropdown({ open, onClose, ref }: { open: boolean; onClose: () 
               key={company.slug}
               href={company.href}
               onClick={onClose}
-              className="flex items-center gap-4 border-b border-line/60 py-4 px-2 transition-colors hover:bg-surface/50 hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/20 focus:bg-surface/50 last:border-b-0"
+              className="group flex items-center justify-between gap-4 border-b border-line/60 px-2 py-4 transition-colors hover:bg-surface/50 hover:text-accent focus:bg-surface/50 focus:outline-none focus:ring-2 focus:ring-accent/20 last:border-b-0"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface text-accent">
-                <Icon name={company.icon} className="h-5 w-5" />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-semibold text-ink truncate">{company.name}</span>
-                <span className="text-label-sm text-muted truncate">{company.description}</span>
-              </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-body-md font-semibold text-ink transition-colors group-hover:text-accent">
+                  {company.name}
+                </span>
+                <span className="text-label-sm leading-relaxed text-muted">
+                  {company.description}
+                </span>
+              </span>
             </Link>
           ))}
         </div>
@@ -351,7 +351,6 @@ function CompaniesDropdown({ open, onClose, ref }: { open: boolean; onClose: () 
             className="inline-flex items-center gap-1 text-body-sm font-semibold text-ink transition-colors hover:text-accent"
           >
             Explore portfolio
-            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
@@ -368,22 +367,11 @@ function MobileCompaniesList({ onClose }: { onClose: () => void }) {
           key={company.slug}
           href={company.href}
           onClick={onClose}
-          className="flex items-center gap-3 border-b border-line/60 py-3 px-2 text-body-md text-muted hover:bg-surface hover:text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-accent/20"
+          className="flex items-center justify-between gap-3 border-b border-line/60 px-2 py-3 text-body-md text-muted hover:bg-surface hover:text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-accent/20"
         >
-          <Icon name={company.icon} className="h-5 w-5 text-accent shrink-0" />
           <span className="font-medium">{company.name}</span>
         </Link>
       ))}
     </div>
   );
-}
-
-function Icon({ name, className }: { name: string; className?: string }) {
-  const iconMap: Record<string, React.ReactNode> = {
-    "trending-up": <svg className={cn("h-5 w-5", className)} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M14 7l7 7m0 0-7 7m7-7-3-3M3 16l3-3m0 0-3 3m3-3-3-3"></path></svg>,
-    "graduation-cap": <svg className={cn("h-5 w-5", className)} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-1.353 3-3m0 0c0-1.648-.13-3.287-.358-4.872m0 10.48a8.965 8.965 0 01-2.172-5.728m0 0a8.965 8.965 0 000-7.856m0 0a8.965 8.965 0 014.334-2.673m0 0a8.965 8.965 0 000-15.714m0 0a8.965 8.965 0 01-5.775 2.088m0 0a8.965 8.965 0 00-5.775-2.088m0 0a8.965 8.965 0 01-4.334 2.673m0 0a8.965 8.965 0 000 7.856m0 0a8.965 8.965 0 01-2.172 5.728m0 0c0 1.648.13 3.287.358 4.872m0 0a8.965 8.965 0 002.172 5.728m0 0a8.965 8.965 0 012.172-5.728m0 0c0-1.648-.13-3.287-.358-4.872m0 0a8.965 8.965 0 00-4.334-2.673m0 0a8.965 8.965 0 014.334-2.673m0 0a8.965 8.965 0 000 7.856m0 0a8.965 8.965 0 012.172 5.728m0 0a8.965 8.965 0 000 7.856m0 0a8.965 8.965 0 012.172-5.728"></path></svg>,
-    building: <svg className={cn("h-5 w-5", className)} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>,
-    layers: <svg className={cn("h-5 w-5", className)} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>,
-  };
-  return iconMap[name] ?? <span>{name}</span>;
 }

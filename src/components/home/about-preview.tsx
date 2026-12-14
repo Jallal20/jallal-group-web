@@ -207,7 +207,7 @@ export function AboutPreview() {
                   each with its own area of focus.
                 </p>
               </div>
-              <div className="flex-1 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+              <div className="flex-1 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {subsidiaries.map((sub) => (
                   <article
                     key={sub.name}
@@ -283,7 +283,7 @@ export function AboutPreview() {
               </h2>
               <p className="mt-5 max-w-2xl text-body-lg leading-relaxed text-on-dark-muted">
                 Jallal Group is being developed from Bo, Sierra Leone with an
-                ambition to participate in Africa's economic transformation. Our
+                ambition to participate in Africa&apos;s economic transformation. Our
                 objective is to build competitive African businesses, support
                 technology adoption, develop practical digital skills, and create
                 opportunities for entrepreneurs and institutions across the region.
@@ -299,7 +299,7 @@ export function AboutPreview() {
         {/* Core Values */}
         <ScrollReveal delay={0.5}>
           <section className="mt-20 border-t border-line pt-16 pb-16">
-            <div className="grid grid-cols-1 gap-8 lg:flex-row lg:items-start">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
               <div className="flex-none lg:w-72 lg:shrink-0">
                 <h2 className="text-headline-md font-bold tracking-tight text-ink">
                   Our Core Values

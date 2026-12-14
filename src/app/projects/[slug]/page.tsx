@@ -31,7 +31,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="page-container flex flex-col gap-6 py-10 lg:py-14">
       <div className="flex flex-col gap-2">
         <span className="label-caps text-accent">
           {project.companyName || "Jallal Group"}

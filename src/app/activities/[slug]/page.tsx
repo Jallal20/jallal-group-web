@@ -85,7 +85,7 @@ export default async function ActivityDetailPage({
     (!activity.applicationDeadline || new Date(activity.applicationDeadline) >= now);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="page-container flex flex-col gap-6 py-10 lg:py-14">
       <nav className="text-label-sm text-muted">
         <Link href="/activities" className="hover:text-accent transition-colors">
           ← Back to activities

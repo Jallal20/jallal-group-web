@@ -8,8 +8,8 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-white/10 bg-forest text-white">
       <div className="page-container pb-8 pt-16">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="flex flex-col gap-4 lg:col-span-4">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[4fr_2fr_2fr_2fr_2fr_2fr] lg:gap-8">
+          <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-4">
               <Image
                 src="/images/logo.png"
@@ -41,14 +41,14 @@ export function SiteFooter() {
 
           {footerNav.map((column) => (
             <ScrollReveal key={column.title} delay={0.1}>
-              <div key={column.title} className="flex flex-col gap-3 lg:col-span-2">
+              <div key={column.title} className="flex flex-col gap-3">
                 <h3 className="label-caps text-lime">{column.title}</h3>
                 <ul className="flex flex-col gap-2.5 text-body-sm text-on-dark-muted">
                   {column.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="flex items-center gap-1.5 transition-colors hover:text-white hover:pl-1"
+                        className="group flex items-center gap-1.5 transition-colors hover:text-white hover:pl-1"
                       >
                         {link.label}
                         <span
@@ -63,7 +63,7 @@ export function SiteFooter() {
           ))}
 
           <ScrollReveal delay={0.1}>
-            <div className="flex flex-col gap-3 lg:col-span-2">
+            <div className="flex flex-col gap-3">
               <h3 className="label-caps text-lime">Contact</h3>
               <ul className="flex flex-col gap-3 text-body-sm text-on-dark-muted">
                 <li className="flex gap-2">
@@ -74,7 +74,7 @@ export function SiteFooter() {
                   <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
                   <a
                     href={`mailto:${site.email}`}
-                    className="flex items-center gap-1.5 transition-colors hover:text-white hover:pl-1"
+                    className="group flex items-center gap-1.5 break-words transition-colors hover:text-white hover:pl-1"
                   >
                     {site.email}
                     <span className="h-px w-px bg-lime transition-all group-hover:w-2" />
@@ -93,7 +93,7 @@ export function SiteFooter() {
                     />
                     <a
                       href={`tel:${number.replace(/\s/g, "")}`}
-                      className="flex items-center gap-1.5 transition-colors hover:text-white hover:pl-1"
+                      className="group flex items-center gap-1.5 transition-colors hover:text-white hover:pl-1"
                     >
                       {number}
                       <span className="h-px w-px bg-lime transition-all group-hover:w-2" />
