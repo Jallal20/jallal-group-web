@@ -29,6 +29,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # NEXT_PUBLIC_* values live in wrangler.toml [vars] for the worker runtime,
+      # but Next.js inlines them at build time — mirror them into .env.local so
+      # CI builds match local builds. An optional ENV_FILE secret (full copy of
+      # .env.local) overrides this and adds server-only keys used by build-time
+      # data fetches (e.g. APPWRITE_API_KEY for static generation).
+      - name: Create environment file
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: |
+          sed -n '/^\[vars\]/,/^\[/p' wrangler.toml \
+            | grep -E '^[A-Z_][A-Z0-9_]*[[:space:]]*=' \
+            | sed -e 's/[[:space:]]*=[[:space:]]*/=/' -e 's/"//g' \
+            > .env.local
+          if [ -n "$ENV_FILE" ]; then
+            printf '%s\n' "$ENV_FILE" > .env.local
+          fi
+          echo "env file ready: $(wc -l < .env.local) lines"
+
       - name: Build production application
         run: npx opennextjs-cloudflare build
 
