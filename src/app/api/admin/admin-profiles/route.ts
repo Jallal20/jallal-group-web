@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentAdmin, hasPermission, requireAdmin } from "@/lib/auth";
+import { ADMIN_ROLES } from "@/lib/types";
 import {
   BackendNotConfiguredError,
   createAdminProfile,
@@ -74,6 +75,21 @@ export async function POST(request: Request) {
         { status: 422, headers: { "Cache-Control": "no-store" } },
       );
     }
+  }
+
+  const role = String(body.role).trim();
+  if (role === "admin" || !(ADMIN_ROLES as readonly string[]).includes(role)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "validation",
+        message:
+          role === "admin"
+            ? "The Super Admin role cannot be assigned here."
+            : `Unknown administrator role "${role}".`,
+      },
+      { status: 422, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   try {

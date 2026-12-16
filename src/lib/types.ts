@@ -480,6 +480,37 @@ export type AdminRole =
   | "program-administrator"
   | "instructor";
 
+/** Every role that may appear as an Appwrite account label. */
+export const ADMIN_ROLES: readonly AdminRole[] = [
+  "admin",
+  "jallal-tech-admin",
+  "jallal-institute-admin",
+  "jallal-properties-admin",
+  "elevate-360-admin",
+  "content-editor",
+  "program-administrator",
+  "instructor",
+];
+
+/**
+ * Appwrite account labels only accept [a-zA-Z0-9], so role names are stripped
+ * of separators when stored as labels (e.g. "content-editor" → "contenteditor").
+ * Labels are never shown to users — the role name is.
+ */
+export function roleToLabel(role: AdminRole | string): string {
+  return role.replace(/[^a-zA-Z0-9]/g, "");
+}
+
+/**
+ * Map an Appwrite account label back to an AdminRole. Labels that don't
+ * correspond to a known role are ignored (they carry no permissions).
+ */
+export function labelToRole(label: string): AdminRole | null {
+  return (
+    ADMIN_ROLES.find((role) => roleToLabel(role) === label) ?? null
+  );
+}
+
 export type AdminPermission =
   | "companies.manage"
   | "properties.manage"

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentAdmin, hasPermission, requireAdmin } from "@/lib/auth";
+import { ADMIN_ROLES } from "@/lib/types";
 import {
   BackendNotConfiguredError,
   deleteAdminProfile,
@@ -38,6 +39,24 @@ export async function PATCH(
     return NextResponse.json(
       { ok: false, code: "invalid", message: "Invalid request body." },
       { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  if (
+    body.role !== undefined &&
+    (String(body.role).trim() === "admin" ||
+      !(ADMIN_ROLES as readonly string[]).includes(String(body.role).trim()))
+  ) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "validation",
+        message:
+          String(body.role).trim() === "admin"
+            ? "The Super Admin role cannot be assigned here."
+            : `Unknown administrator role "${String(body.role).trim()}".`,
+      },
+      { status: 422, headers: { "Cache-Control": "no-store" } },
     );
   }
 

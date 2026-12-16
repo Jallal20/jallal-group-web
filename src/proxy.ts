@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_SESSION_COOKIE } from "@/lib/session";
 
-const PUBLIC_ADMIN_PATHS = new Set(["/admin/login", "/api/admin/login"]);
+// `/api/admin/bootstrap` self-authenticates with the one-time bootstrap
+// token and must stay reachable on a fresh deployment where no session
+// exists yet. It is safe to expose: without the token it only returns 403.
+const PUBLIC_ADMIN_PATHS = new Set([
+  "/admin/login",
+  "/api/admin/login",
+  "/api/admin/bootstrap",
+]);
 
 /**
  * Fast first-line gate: unauthenticated requests never reach admin pages or
@@ -11,14 +18,20 @@ const PUBLIC_ADMIN_PATHS = new Set(["/admin/login", "/api/admin/login"]);
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Forward the request path to server components so the admin layout can
+  // distinguish the public login page from guarded pages.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", pathname);
+  const pass = () => NextResponse.next({ request: { headers: requestHeaders } });
+
   if (PUBLIC_ADMIN_PATHS.has(pathname)) {
-    return NextResponse.next();
+    return pass();
   }
 
   const hasSession = Boolean(request.cookies.get(ADMIN_SESSION_COOKIE));
 
   if (hasSession) {
-    return NextResponse.next();
+    return pass();
   }
 
   if (pathname.startsWith("/api/")) {

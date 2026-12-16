@@ -1,6 +1,6 @@
 import "server-only";
 
-import { ID, Storage, type Models } from "node-appwrite";
+import { ID, Query, Storage, type Models } from "node-appwrite";
 import { adminClient } from "@/lib/appwrite";
 import { env, isAppwriteConfigured } from "@/lib/env";
 import { writeAuditLog } from "@/lib/audit";
@@ -149,9 +149,9 @@ export async function listFiles(
   requireBackend();
 
   const result = await storage().listFiles(BUCKET_ID, [
-    `limit=${Math.min(limit, 100)}`,
-    `offset=${offset}`,
-    "orderDesc=$createdAt",
+    Query.limit(Math.min(limit, 100)),
+    Query.offset(offset),
+    Query.orderDesc("$createdAt"),
   ]);
 
   return {

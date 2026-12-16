@@ -10,6 +10,19 @@ import {
 import { adminClient, adminTablesDB } from "@/lib/appwrite";
 import { env, isAppwriteConfigured } from "@/lib/env";
 import { writeAuditLog } from "@/lib/audit";
+import { ADMIN_ROLES, roleToLabel } from "@/lib/types";
+
+/** Roles that may be assigned to a sub-administrator profile. */
+function assertAssignableRole(role: string): void {
+  if (role === "admin") {
+    throw new Error(
+      "The Super Admin role cannot be assigned through administrator profiles.",
+    );
+  }
+  if (!(ADMIN_ROLES as readonly string[]).includes(role)) {
+    throw new Error(`Unknown administrator role "${role}".`);
+  }
+}
 
 export class BackendNotConfiguredError extends Error {
   constructor() {
@@ -28,8 +41,6 @@ type AdminProfileRow = Models.Row & {
   status: string;
   permissions: string;
   createdBy: string;
-  createdAt: string;
-  updatedAt: string;
 };
 
 function toAdminProfile(row: AdminProfileRow) {
@@ -44,8 +55,8 @@ function toAdminProfile(row: AdminProfileRow) {
     status: row.status,
     permissions: JSON.parse(row.permissions ?? "[]"),
     createdBy: row.createdBy,
-    createdAt: row.createdAt,
-    updatedAt: row.updatedAt,
+    createdAt: row.$createdAt,
+    updatedAt: row.$updatedAt,
   };
 }
 
@@ -158,6 +169,13 @@ export async function createAdminProfile(
   admin?: { id: string; email: string },
 ): Promise<AdminProfileResult> {
   requireBackend();
+  assertAssignableRole(input.role);
+
+  // Reject duplicate profile rows before provisioning any account.
+  const existing = await getAdminProfileByEmail(input.email);
+  if (existing) {
+    throw new Error(`An administrator with email "${input.email}" already exists.`);
+  }
 
   const temporaryPassword =
     input.password ??
@@ -167,59 +185,58 @@ export async function createAdminProfile(
 
   // Provision the actual Appwrite Auth account so the administrator can log in.
   // Super Admin status ("admin" label) can never be assigned through this path.
-  try {
-    const existingUsers = await users.list({
-      queries: [Query.equal("email", input.email), Query.limit(1)],
-      total: false,
-    });
-    if (existingUsers.users.length > 0) {
-      throw new Error(
-        `An Appwrite account with email "${input.email}" already exists.`,
-      );
-    }
-    await users.create({
-      userId: input.adminId,
-      email: input.email,
-      password: temporaryPassword,
-      name: input.fullName,
-    });
-    // Apply the chosen role as an Appwrite label (never "admin").
-    await users.updateLabels({
-      userId: input.adminId,
-      labels: [input.role],
-    });
-  } catch (error) {
-    if (error instanceof AppwriteException) {
-      throw error;
-    }
-    throw error;
+  const existingUsers = await users.list({
+    queries: [Query.equal("email", input.email), Query.limit(1)],
+    total: false,
+  });
+  if (existingUsers.users.length > 0) {
+    throw new Error(
+      `An Appwrite account with email "${input.email}" already exists.`,
+    );
   }
+  await users.create({
+    userId: input.adminId,
+    email: input.email,
+    password: temporaryPassword,
+    name: input.fullName,
+  });
+  // Apply the chosen role as an Appwrite label (never "admin"). Labels are
+  // restricted to [a-zA-Z0-9] by Appwrite, so hyphens are stripped.
+  await users.updateLabels({
+    userId: input.adminId,
+    labels: [roleToLabel(input.role)],
+  });
 
   const db = adminTablesDB();
 
-  const existing = await getAdminProfileByEmail(input.email);
-  if (existing) {
-    throw new Error(`An administrator with email "${input.email}" already exists.`);
+  let row: AdminProfileRow;
+  try {
+    row = await db.createRow<AdminProfileRow>({
+      databaseId: env.databaseId,
+      tableId: ADMIN_PROFILES_TABLE_ID,
+      rowId: ID.unique(),
+      data: {
+        adminId: input.adminId,
+        email: input.email,
+        fullName: input.fullName,
+        phone: input.phone,
+        assignedCompany: input.assignedCompany,
+        role: input.role,
+        status: input.status,
+        permissions: JSON.stringify(input.permissions),
+        createdBy: input.createdBy,
+      },
+    });
+  } catch (error) {
+    // Roll the account back so a failed profile create can never leave an
+    // orphaned, loginable account behind.
+    try {
+      await users.delete({ userId: input.adminId });
+    } catch {
+      // Best effort — the outer error is what matters.
+    }
+    throw error;
   }
-
-  const row = await db.createRow<AdminProfileRow>({
-    databaseId: env.databaseId,
-    tableId: ADMIN_PROFILES_TABLE_ID,
-    rowId: ID.unique(),
-    data: {
-      adminId: input.adminId,
-      email: input.email,
-      fullName: input.fullName,
-      phone: input.phone,
-      assignedCompany: input.assignedCompany,
-      role: input.role,
-      status: input.status,
-      permissions: JSON.stringify(input.permissions),
-      createdBy: input.createdBy,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    },
-  });
 
   const profile = toAdminProfile(row);
 
@@ -253,6 +270,35 @@ export async function updateAdminProfile(
     const existingByEmail = await getAdminProfileByEmail(input.email);
     if (existingByEmail) {
       throw new Error(`An administrator with email "${input.email}" already exists.`);
+    }
+  }
+
+  if (input.role !== undefined) assertAssignableRole(input.role);
+
+  const users = new Users(adminClient());
+
+  // Keep the Appwrite account in sync so profile edits actually take effect:
+  // a role change updates the account label (which drives permissions), and
+  // suspension disables the account (blocking new logins and live sessions).
+  if (input.role !== undefined && input.role !== existing.role) {
+    try {
+      await users.updateLabels({
+        userId: existing.adminId,
+        labels: [roleToLabel(input.role)],
+      });
+    } catch (error) {
+      if (!(error instanceof AppwriteException && error.code === 404)) throw error;
+    }
+  }
+
+  if (input.status !== undefined && input.status !== existing.status) {
+    try {
+      await users.updateStatus({
+        userId: existing.adminId,
+        status: input.status === "active",
+      });
+    } catch (error) {
+      if (!(error instanceof AppwriteException && error.code === 404)) throw error;
     }
   }
 
@@ -300,6 +346,15 @@ export async function deleteAdminProfile(
   const existing = await getAdminProfile(id);
   if (!existing) {
     throw new Error(`Administrator profile with id "${id}" not found.`);
+  }
+
+  // Remove the Appwrite account first so a deleted profile can never leave
+  // behind a still-loginable account. A missing account (404) is fine — the
+  // profile row is then simply an orphan with no login capability.
+  try {
+    await new Users(adminClient()).delete({ userId: existing.adminId });
+  } catch (error) {
+    if (!(error instanceof AppwriteException && error.code === 404)) throw error;
   }
 
   await adminTablesDB().deleteRow({

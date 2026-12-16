@@ -10,34 +10,24 @@ import type {
   AdminRole,
   AdminUser,
 } from "@/lib/types";
-import { ROLE_PERMISSIONS, MODULE_PERMISSIONS } from "@/lib/types";
+import {
+  ROLE_PERMISSIONS,
+  MODULE_PERMISSIONS,
+  labelToRole,
+} from "@/lib/types";
 
 export { ADMIN_SESSION_COOKIE };
 export type { AdminPermission, AdminRole, AdminUser };
 
 /**
- * Map an Appwrite account label to an AdminRole. Labels that don't correspond
- * to a known role are ignored (they carry no permissions).
- */
-function labelToRole(label: string): AdminRole | null {
-  const known: AdminRole[] = [
-    "admin",
-    "jallal-tech-admin",
-    "jallal-institute-admin",
-    "jallal-properties-admin",
-    "elevate-360-admin",
-    "content-editor",
-    "program-administrator",
-    "instructor",
-  ];
-  return known.includes(label as AdminRole) ? (label as AdminRole) : null;
-}
-
-/**
  * Resolve the roles and permissions for an account based on its labels. The
- * "admin" (super admin) role implies every permission.
+ * "admin" (super admin) role implies every permission. Emails listed in
+ * ADMIN_EMAILS are treated as Super Admins even without the label.
  */
-function resolveRolesAndPermissions(labels: string[]): {
+function resolveRolesAndPermissions(
+  labels: string[],
+  emailIsAdmin: boolean,
+): {
   roles: AdminRole[];
   permissions: AdminPermission[];
   isSuperAdmin: boolean;
@@ -46,7 +36,7 @@ function resolveRolesAndPermissions(labels: string[]): {
     .map(labelToRole)
     .filter((role): role is AdminRole => role !== null);
 
-  const isSuperAdmin = roles.includes("admin");
+  const isSuperAdmin = emailIsAdmin || roles.includes("admin");
 
   const permissions = isSuperAdmin
     ? Object.values(ROLE_PERMISSIONS).flat()
@@ -66,7 +56,10 @@ function hasAdminRole(user: {
   email: string;
   labels?: string[] | null;
 }): boolean {
-  if (user.labels?.includes("admin")) return true;
+  // Any recognised role label grants access — sub-admins (e.g.
+  // "content-editor") authenticate exactly like the Super Admin and are
+  // restricted by permissions resolved in getCurrentAdmin().
+  if (user.labels?.some((label) => labelToRole(label) !== null)) return true;
   return env.adminEmails.includes(user.email.toLowerCase());
 }
 
@@ -87,10 +80,15 @@ export async function getCurrentAdmin(): Promise<AdminUser | null> {
     const account = sessionAccount(secret);
     const user = await account.get();
 
+    // Suspended accounts lose all access immediately, even mid-session.
+    if (user.status === false) return null;
+
     if (!hasAdminRole(user)) return null;
 
+    const emailIsAdmin = env.adminEmails.includes(user.email.toLowerCase());
     const { roles, permissions, isSuperAdmin } = resolveRolesAndPermissions(
       user.labels ?? [],
+      emailIsAdmin,
     );
 
     return {
@@ -102,7 +100,13 @@ export async function getCurrentAdmin(): Promise<AdminUser | null> {
       permissions,
       isSuperAdmin,
     };
-  } catch {
+  } catch (error) {
+    // Session validation failed (expired, revoked, or Appwrite unreachable).
+    // Never log the session secret — only the failure reason.
+    console.error(
+      "[auth] getCurrentAdmin session check failed:",
+      error instanceof Error ? error.message : String(error),
+    );
     return null;
   }
 }

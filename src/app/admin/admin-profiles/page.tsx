@@ -12,12 +12,13 @@ export const dynamic = "force-dynamic";
 
 const STATUSES = ["active", "suspended"] as const;
 const ROLES = [
-  "admin",
   "jallal-tech-admin",
   "jallal-institute-admin",
   "jallal-properties-admin",
   "elevate-360-admin",
   "content-editor",
+  "program-administrator",
+  "instructor",
 ] as const;
 
 function formatDate(value: string) {

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { SignOutButton } from "@/components/admin/sign-out-button";
@@ -18,9 +20,19 @@ export default async function AdminLayout({
 }) {
   const admin = await getCurrentAdmin();
 
-  // Unauthenticated visitors only ever see the login page (middleware also
-  // guards this area); render without the shell in that case.
-  if (!admin) return <>{children}</>;
+  // Server-side session gate for EVERY admin page — the edge proxy only
+  // checks cookie presence, so a forged cookie must never render a page.
+  // Unauthenticated visitors are redirected to login; the login page itself
+  // renders without the shell. `x-pathname` is set by the proxy; when it is
+  // absent (non-proxied render) we keep the previous behaviour to avoid a
+  // redirect loop on the login page.
+  if (!admin) {
+    const pathname = (await headers()).get("x-pathname");
+    if (pathname !== null && pathname !== "/admin/login") {
+      redirect("/admin/login");
+    }
+    return <>{children}</>;
+  }
 
   const moduleKeys = authorisedModules(admin);
 

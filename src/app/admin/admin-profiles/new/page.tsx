@@ -9,12 +9,13 @@ import { Field, Input, Select, Textarea } from "@/components/ui/field";
 
 const STATUSES = ["active", "suspended"] as const;
 const ROLES = [
-  "admin",
   "jallal-tech-admin",
   "jallal-institute-admin",
   "jallal-properties-admin",
   "elevate-360-admin",
   "content-editor",
+  "program-administrator",
+  "instructor",
 ] as const;
 
 const PERMISSIONS = [
