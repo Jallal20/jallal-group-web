@@ -3,48 +3,42 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/layout/scroll-reveal";
 
-const metrics = [
-  { value: "04", label: "Core divisions" },
-  { value: "03", label: "Digital platforms" },
-  { value: "100%", label: "Regionally anchored" },
-];
-
-const mosaic = [
+const domains = [
   {
     src: "/images/jallal-tech.jpg",
     alt: "Jallal Tech engineers collaborating at their workstations",
     label: "Technology",
-    crop: "scale-[1.4]",
   },
   {
     src: "/images/jallal-properties.jpg",
     alt: "Modern coastal architecture developed by Jallal Properties Group",
     label: "Real Estate",
-    crop: "origin-bottom scale-[1.55]",
   },
   {
     src: "/images/jit-campus.jpg",
     alt: "Students learning in the Jallal Institute of Technology computer lab",
     label: "Education",
-    crop: "",
   },
   {
     src: "/images/ventures-studio.jpg",
     alt: "Team reviewing growth plans during a business strategy workshop",
     label: "Business Development",
-    crop: "",
   },
 ];
 
 export function HeroSection() {
   return (
-    <section className="relative -mt-20 overflow-hidden bg-ink pt-20">
+    <section id="home" className="relative flex-1 overflow-hidden bg-ink">
       <div
         aria-hidden="true"
         className="surface-grid pointer-events-none absolute inset-0 opacity-[0.1]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink to-white"
+      />
 
-      <div className="page-container relative py-12 lg:py-24">
+      <div className="page-container relative pt-12 pb-20 lg:pt-24 lg:pb-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-7">
             <ScrollReveal delay={0}>
@@ -57,7 +51,7 @@ export function HeroSection() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.1}>
-              <h1 className="max-w-3xl text-display-md font-bold tracking-tight text-white sm:text-display-lg xl:text-display-xl">
+              <h1 className="max-w-3xl text-display-md tracking-tight text-white sm:text-display-lg xl:text-display-xl">
                 Building Businesses.
                 <br />
                 Creating <span className="text-accent">Opportunities.</span>
@@ -79,8 +73,8 @@ export function HeroSection() {
                 <Button
                   href="/our-companies/jallal-tech"
                   size="lg"
-                  variant="secondary"
-                  className="btn-press"
+                  variant="accent"
+                  className="btn-press hover:bg-white hover:text-ink"
                 >
                   Explore Our Companies
                   <ArrowRight className="h-4 w-4" />
@@ -89,48 +83,29 @@ export function HeroSection() {
                   href="/partnerships#inquiry"
                   size="lg"
                   variant="outline"
-                  className="btn-press border-white/35 text-white hover:border-white hover:bg-white hover:text-ink"
+                  className="btn-press border-white/40 text-white hover:border-lime hover:text-lime hover:bg-transparent"
                 >
                   Partner With Us
                 </Button>
               </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.4}>
-              <dl className="mt-4 grid w-full grid-cols-3 gap-4 border-t border-white/15 pt-6">
-                {metrics.map((metric) => (
-                  <div key={metric.label} className="flex flex-col gap-1">
-                    <dt className="order-2 label-caps text-on-dark-muted">
-                      {metric.label}
-                    </dt>
-                    <dd className="order-1 text-headline-sm font-bold text-white lg:text-headline-md">
-                      {metric.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </ScrollReveal>
           </div>
 
           <div className="lg:col-span-5">
             <ScrollReveal delay={0.15}>
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                {mosaic.map((tile, index) => (
+                {domains.map((domain, index) => (
                   <figure
-                    key={tile.label}
+                    key={domain.label}
                     className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/10"
                   >
                     <Image
-                      src={tile.src}
-                      alt={tile.alt}
+                      src={domain.src}
+                      alt={domain.alt}
                       fill
                       sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 45vw"
                       priority={index === 0}
-                      className={`object-cover brightness-[0.92] saturate-[0.95] ${tile.crop}`}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-forest/30"
+                      className="object-cover"
                     />
                     <div
                       aria-hidden="true"
@@ -142,7 +117,7 @@ export function HeroSection() {
                         className="h-1.5 w-1.5 shrink-0 bg-lime"
                       />
                       <span className="label-caps text-white/90">
-                        {tile.label}
+                        {domain.label}
                       </span>
                     </figcaption>
                   </figure>
