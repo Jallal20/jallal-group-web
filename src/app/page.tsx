@@ -5,9 +5,8 @@ import { CompaniesSection } from "@/components/home/companies";
 import { VisionMissionSection } from "@/components/home/vision-mission";
 import { VenturesSection } from "@/components/home/ventures";
 import { PartnershipsSection } from "@/components/home/partnerships";
+import { InsightsSection } from "@/components/home/insights";
 import { FinalCtaSection } from "@/components/home/final-cta";
-import { ProjectsEvents } from "@/components/home/projects-events";
-import { listHomepageProjects } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
 
@@ -18,14 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default async function HomePage() {
-  let items: Awaited<ReturnType<typeof listHomepageProjects>>["items"] = [];
-  try {
-    ({ items } = await listHomepageProjects(6));
-  } catch {
-    items = [];
-  }
-
+export default function HomePage() {
   return (
     <>
       <HeroSection />
@@ -33,8 +25,8 @@ export default async function HomePage() {
       <CompaniesSection />
       <VisionMissionSection />
       <VenturesSection />
-      <ProjectsEvents items={items} />
       <PartnershipsSection />
+      <InsightsSection />
       <FinalCtaSection />
     </>
   );

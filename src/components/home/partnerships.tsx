@@ -10,40 +10,27 @@ const categories: {
   description: string;
 }[] = [
   {
-    icon: "rocket",
-    title: "Investors",
+    icon: "building",
+    title: "Enterprise & Corporate",
     description:
-      "Capital partners evaluating investment in the group's ventures and portfolio companies.",
-  },
-  {
-    icon: "trending-up",
-    title: "Businesses",
-    description:
-      "Enterprises seeking digital transformation, operational scaling and growth advisory.",
+      "Digital transformation, software delivery, and operational modernization.",
   },
   {
     icon: "landmark",
-    title: "Institutions",
+    title: "Public Institutions",
     description:
-      "Government bodies, universities and public institutions shaping capability and digital literacy.",
-  },
-  {
-    icon: "cloud",
-    title: "Technology companies",
-    description:
-      "Technology providers and engineering partners for infrastructure and platform collaboration.",
+      "Infrastructure, digital literacy, and civic technology initiatives.",
   },
   {
     icon: "users",
-    title: "Entrepreneurs",
+    title: "Training Partners",
     description:
-      "Founders and early-stage operators looking for a group structure to build and scale.",
+      "Workforce readiness and technical curriculum collaboration.",
   },
   {
-    icon: "handshake",
-    title: "Development organizations",
-    description:
-      "Development agencies and foundations investing in sustainable economic opportunity.",
+    icon: "rocket",
+    title: "Investors & Ventures",
+    description: "Co-building scalable digital ventures in West Africa.",
   },
 ];
 
@@ -58,14 +45,13 @@ export function PartnershipsSection() {
           <div className="flex flex-col gap-5 lg:col-span-5">
             <Eyebrow>Strategic Partnerships</Eyebrow>
             <h2 className="text-display-md font-bold tracking-tight text-ink lg:text-display-lg">
-              Let&apos;s Build Something That Matters.
+              Collaborate With Jallal Group
             </h2>
             <p className="text-body-lg leading-relaxed text-muted">
-              Jallal Group welcomes partners from investors, businesses,
-              institutions, technology companies, entrepreneurs, and
-              development organizations that share our commitment to
-              innovation, sustainable growth, and meaningful opportunity
-              creation.
+              We work alongside corporate organizations, government
+              institutions, educational bodies, and international investors to
+              deliver high-trust technology and business initiatives across
+              Sierra Leone.
             </p>
             <div className="pt-1">
               <Button href="/partnerships" size="lg" className="btn-press">

@@ -50,14 +50,13 @@ export function HeroSection() {
 
             <ScrollReveal delay={0.1}>
               <h1 className="max-w-4xl text-display-md font-bold tracking-tight text-white sm:text-display-lg xl:text-display-xl">
-                Building the Future Through{" "}
-                <span className="text-accent">Technology, Innovation &amp; Opportunity.</span>
+                Building Businesses. Creating Opportunities. Shaping the Future.
               </h1>
             </ScrollReveal>
 
             <ScrollReveal delay={0.2}>
               <p className="max-w-xl text-body-lg leading-relaxed text-on-dark-muted">
-                Jallal Group is a diversified technology-driven business group connecting innovation, digital transformation, entrepreneurship, and opportunities to create meaningful impact across Africa and beyond.
+                Jallal Group brings together technology, real estate, education, and business development to create meaningful opportunities, deliver solutions, and drive progress across Africa.
               </p>
             </ScrollReveal>
 

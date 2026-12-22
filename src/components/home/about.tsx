@@ -2,28 +2,16 @@ import { Eyebrow } from "@/components/ui/typography";
 
 const focusAreas = [
   {
-    index: "01",
-    title: "Technology & digital transformation",
-    description:
-      "Software engineering, data solutions and reliable IT infrastructure for public and private institutions.",
+    title: "Technology & Systems",
+    description: "Software, data, and reliable IT infrastructure.",
   },
   {
-    index: "02",
-    title: "Education & talent development",
-    description:
-      "Industry-aligned digital education and practical training for Sierra Leone's next generation of technologists.",
+    title: "Skills & Talent",
+    description: "Industry-aligned digital education and training.",
   },
   {
-    index: "03",
-    title: "Real estate & property opportunities",
-    description:
-      "Real estate services, property opportunities and property technology across Sierra Leone's high-growth corridors.",
-  },
-  {
-    index: "04",
-    title: "Business growth & innovation",
-    description:
-      "Enterprise growth advisory, digital transformation and structured business development for ambitious organizations.",
+    title: "Property & Growth",
+    description: "Real estate services and business development.",
   },
 ];
 
@@ -35,24 +23,23 @@ export function AboutSection() {
           <div className="flex flex-col gap-5 lg:col-span-5">
             <Eyebrow>Who We Are</Eyebrow>
             <h2 className="text-headline-lg font-bold tracking-tight text-ink lg:text-display-md">
-              A parent business group for four operating companies
+              A Diversified Group Built for Long-Term Impact
             </h2>
             <p className="text-body-lg leading-relaxed text-muted">
-              Jallal Group is a diversified business group headquartered in Bo,
-              Sierra Leone, uniting technology, real estate, education, and
-              business development under one strategic mandate: to solve
-              practical business and institutional challenges through
+              Headquartered in Sierra Leone, Jallal Group unites four
+              specialized operating companies under one strategic mandate: to
+              solve practical business and institutional challenges through
               technology, real estate, education, and entrepreneurship.
             </p>
           </div>
 
           <div className="flex flex-col gap-8 lg:col-span-7">
             <p className="text-body-md leading-relaxed text-muted">
-              Rather than operating as a single generalist agency, the group
-              pairs dedicated domain expertise across software engineering,
-              technical education, property technology, and enterprise growth
-              advisory, creating a connected ecosystem that strengthens
-              businesses and communities.
+              Rather than operating as a single generalist agency, our group
+              pairs dedicated domain expertise across technology, real estate,
+              property technology, and enterprise growth advisory,
+              creating a connected ecosystem that strengthens businesses and
+              communities alike.
             </p>
             <ul className="flex flex-col">
               {focusAreas.map((area) => (
@@ -60,9 +47,6 @@ export function AboutSection() {
                   key={area.title}
                   className="flex items-start gap-5 border-t border-line py-6 first:border-t-0"
                 >
-                  <span className="label-caps shrink-0 text-accent">
-                    {area.index}
-                  </span>
                   <div className="flex flex-col gap-1.5">
                     <h3 className="text-title-md font-semibold text-ink">
                       {area.title}
