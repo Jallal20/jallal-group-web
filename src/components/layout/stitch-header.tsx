@@ -202,13 +202,6 @@ export function StitchHeader() {
             <span>Contact</span>
           </Link>
 
-          <Link
-            href="/admin/login"
-            className="hidden sm:inline-flex items-center px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-150"
-          >
-            Team login
-          </Link>
-
           <button
             type="button"
             onClick={() => setMobileOpen((value) => !value)}
@@ -294,13 +287,6 @@ export function StitchHeader() {
               className={drawerLinkClass}
             >
               Insights
-            </Link>
-            <Link
-              href="/admin/login"
-              onClick={() => setMobileOpen(false)}
-              className={drawerLinkClass}
-            >
-              Team login
             </Link>
             <Link
               href="/#contact"

@@ -245,7 +245,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg">Contact</span>
           </a>
 
-          <a href="/admin/login" class="hidden sm:inline-flex items-center px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Team login</a>
           <!-- Mobile Menu Button -->
           <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
@@ -269,7 +268,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="/digital-ventures" class="px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg text-light-on-surface">Digital Ventures</a>
           <a href="/partnerships" class="px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg text-light-on-surface">Partnerships</a>
           <a href="#insights" class="px-gutter-md py-gutter-sm rounded-DEFAULT font-label text-label-lg text-light-on-surface">Insights</a>
-          <a href="/admin/login" class="px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface">Team login</a>
           <a href="#contact" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Contact Jallal Group</a>
         </nav>
       </div>
