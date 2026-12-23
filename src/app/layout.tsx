@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import "@/lib/appwrite-browser";
-import { SiteHeader } from "@/components/layout/site-header";
+import { StitchHeader } from "@/components/layout/stitch-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { site } from "@/content/site";
 
@@ -143,8 +143,8 @@ export default function RootLayout({
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
           <link rel="shortcut icon" href="/favicon.ico" />
         </head>
-        <SiteHeader />
-        <main id="main-content" className="flex-1 pt-20">
+        <StitchHeader />
+        <main id="main-content" className="flex-1">
           {children}
         </main>
         <SiteFooter />
